@@ -1,0 +1,15 @@
+﻿@model DG_ASSIGNMENT_1.Models.User
+
+<h2>Dashboard</h2>
+
+@if (Model != null)
+{
+    <p><strong>Name:</strong> @Model.FirstName @Model.LastName</p>
+    <p><strong>Email:</strong> @Model.Email</p>
+}
+
+<ul>
+    <li><a asp-controller="Books" asp-action="Browse">Browse Books</a></li>
+    <li><a asp-controller="Books" asp-action="MyBooks">Borrowed Books</a></li>
+    <li><a asp-controller="Account" asp-action="Logout">Logout</a></li>
+</ul>

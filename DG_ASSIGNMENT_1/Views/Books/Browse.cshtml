@@ -1,0 +1,58 @@
+﻿@model List<DG_ASSIGNMENT_1.Models.Book>
+
+<h2>Browse Books</h2>
+
+<form method="get" asp-action="Browse">
+    <div>
+        <label>Filter by Genre</label>
+        <input name="genre" value="@ViewBag.Genre" />
+    </div>
+
+    <div>
+        <label>Filter by Author</label>
+        <input name="author" value="@ViewBag.Author" />
+    </div>
+
+    <button type="submit">Apply Filters</button>
+    <a asp-action="Browse">Clear</a>
+</form>
+
+<br />
+
+<table border="1" cellpadding="6">
+    <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>ISBN</th>
+        <th>Genre</th>
+        <th>Available</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var b in Model)
+    {
+        <tr>
+            <td>@b.Title</td>
+            <td>@b.Author</td>
+            <td>@b.ISBN</td>
+            <td>@b.Genre</td>
+            <td>@b.AvailableCopies</td>
+            <td>
+                @if (b.AvailableCopies > 0)
+                {
+                    <form asp-action="Borrow" method="post">
+                        <input type="hidden" name="isbn" value="@b.ISBN" />
+                        <button type="submit">Borrow</button>
+                    </form>
+                }
+                else
+                {
+                    <span>Not Available</span>
+                }
+            </td>
+        </tr>
+    }
+</table>
+
+<br />
+<a asp-controller="Account" asp-action="Dashboard">Back to Dashboard</a>
